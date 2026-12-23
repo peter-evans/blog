@@ -8,7 +8,7 @@ keywords: ["smoke testing", "docker", "containers", "circleci", "curl", "dockeri
 
 Smoke testing is a class of testing designed to determine if something is ready for more rigorous testing. The terminology appears to have [originated from plumbing](https://en.wikipedia.org/wiki/Smoke_testing_(mechanical)) where smoke is used to test for leaks in a closed system of pipes. It also seems to be widely used in electronics to refer to the practice of turning on a new piece of hardware for the first time and considering it a success if none of the components overheat and start to smoke.
 
-<img src="/img/smoking-circuit-board.jpg" alt="Smoke Testing Electronics" width="500">
+<img src="/img/smoking-circuit-board.jpg" alt="Smoke Testing Electronics" width="500" height="355" loading="lazy" decoding="async">
 
 In software engineering, smoke testing is used to reveal basic failures that can allow us to immediately reject a software build. It is also sometimes called _"Build Verification Testing," "Confidence Testing,”_ or _"Sanity Testing."_ The tests are usually a fast, simple check of major functionality to confirm that a build is ready to be subject to further testing. It can prevent flawed artifacts being released into QA environments, wasting both time and resources.
 

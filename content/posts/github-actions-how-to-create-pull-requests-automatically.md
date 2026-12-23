@@ -59,7 +59,7 @@ Here is simple example that adds a dated report to a repository and raises a pul
 
 This is an example of what pull requests created with the action look like on GitHub.
 
-<img src="/img/pull-request-example.png" alt="Pull Request Example" width="700">
+<img src="/img/pull-request-example.png" alt="Pull Request Example" width="700" height="638" loading="lazy" decoding="async">
 
 ## Example workflow to automate periodic dependency updates
 
