@@ -25,6 +25,7 @@ body {
 	line-height: 1.6;
 	color: #2c2c2c;
 	background-color: #ffffff;
+	overflow-wrap: break-word;
 }
 h1,h2,h3,h4,h5,h6 {
 	font-family: 'Montserrat', sans-serif;
@@ -153,6 +154,15 @@ pre {
 	margin: 8px 0 30px 0;
 	line-height: 150%;
 	white-space: pre-wrap;
+}
+/*
+  Code blocks that can take keyboard focus scroll lines that can't wrap,
+  rather than splitting long tokens. Code blocks pasted in as raw HTML
+  can't, so they break long tokens like the rest of the text.
+*/
+pre[tabindex] {
+	overflow-wrap: normal;
+	overflow-x: auto;
 }
 pre code {
 	border: 0;
