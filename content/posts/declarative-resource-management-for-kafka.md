@@ -12,7 +12,7 @@ kdef aims to provide an easy way to manage resources in a Kafka cluster by havin
 
 kdef was designed to support being run in a CI-CD environment, allowing teams to manage Kafka resource definitions in source control with pull requests ([GitOps](https://www.gitops.tech/)).
 
-![kdef demo](/img/kdef-demo.gif)
+![kdef demo](/img/kdef-demo.webp)
 
 ## Features
 

@@ -98,7 +98,7 @@ docker-compose up -d
 ```
 Wait until all services are running:
 
-![Demo](/img/docker-compose-healthcheck-demo.gif)
+![Demo](/img/docker-compose-healthcheck-demo.webp)
 
 Test by querying Kong's admin endpoint:
 ```
