@@ -241,6 +241,8 @@ pre code {
 }
 .home h2 {
 	font-size: 40px;
+	/* Shrinks on narrow screens, like the title on a post. */
+	font-size: min(40px, calc((100vw - 40px) / 8.25));
 	margin-bottom: 0px;
 }
 .home h2 a {
@@ -269,6 +271,14 @@ pre code {
 /* Post titles are <h1> but keep the size and spacing they had as <h2>. */
 .single article > h1 {
 	font-size: 45px;
+	/*
+	  On narrow screens, shrink with the screen so that each word stays on one
+	  line rather than breaking. A word up to 8.25em wide fits in the width
+	  inside the container's 40px of padding. The longest word in a title,
+	  "Documentation", is just under 8em, which leaves room for small
+	  differences in how browsers render text.
+	*/
+	font-size: min(45px, calc((100vw - 40px) / 8.25));
 	margin-top: 0.83em;
 }
 /* Post sections are <h2> and <h3> but keep the size and spacing they had as <h3> and <h4>. */
