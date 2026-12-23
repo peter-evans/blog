@@ -8,11 +8,11 @@ keywords: ["kotlin", "kotlin dsl", "gradle", "docker", "containers", "circleci",
 
 Writing a `Dockerfile` to containerise an application can often be a non-trivial task. Many times I've spent hours fiddling with different base images and configurations and never being quite satisfied with the result. Well I recently tried [Jib](https://github.com/GoogleContainerTools/jib), one of Google's container tools, and I love it! It builds optimised Docker and [Open Container Initiative (OCI)](https://github.com/opencontainers/image-spec) spec images for JVM applications. For containerising JVM apps I will definitely try and use Jib where possible in future.
 
-### Jib images are distroless!
+## Jib images are distroless!
 
 I had been interested in trying [Google's "Distroless" Docker images](https://github.com/GoogleContainerTools/distroless) for a while, and so it was great to read that Jib uses these as base images by default. "Distroless" images are stripped down to the bare essentials. They contain only the application and its runtime dependencies. There is no bloat from unnecessary programs, shells, package managers, etc.
 
-### Jib images are reproducible
+## Jib images are reproducible
 
 The layers, metadata, files and directories are all added to the image by Jib in a consistent order. Additionally, timestamps of all files and directories are set to one second after the Epoch, and the image creation time is set exactly to the Epoch. This makes the image build process deterministic and able to rebuild layers so that they have the exact same digest each time.
 
@@ -30,7 +30,7 @@ The result is that Jib produces lean, efficient and reproducible images that hav
 - Reduced attack surface
 - Improves the signal to noise ratio of vulnerability scanners
 
-### Using Jib with Gradle's Kotlin DSL
+## Using Jib with Gradle's Kotlin DSL
 
 Here is a quick introduction of how to use Jib with Gradle's Kotlin DSL. A complete example project is contained in [this repository](https://github.com/peter-evans/kotlin-jib).
 
@@ -61,9 +61,9 @@ The `jibDockerBuild` gradle task will build the image and load it into the Docke
 gradle jibDockerBuild
 ```
 
-### Image Configuration
+## Image Configuration
 
-#### Tags
+### Tags
 
 By default, Jib builds every image with no tag, meaning it will always produce an image with the default tag `latest`. A set of additional tags can be added under `jib.to.tags`. The following example tags the image with a `major.minor` version and a `major.minor.build` version.
 
@@ -79,7 +79,7 @@ jib {
 }
 ```
 
-#### Labels
+### Labels
 Labels can be specified as a map under `jib.container.labels` as follows.
 ```kotlin
 jib {
@@ -98,7 +98,7 @@ jib {
 }
 ```
 
-#### Further Container Configuration
+### Further Container Configuration
 
 You can customise almost everything about the image including JVM flags, environment variables, volumes, ports, etc. Further configuration options can be found in the documentation [here](https://github.com/GoogleContainerTools/jib/tree/master/jib-gradle-plugin).
 

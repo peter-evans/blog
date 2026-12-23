@@ -12,7 +12,7 @@ I recently read "The Staff Engineer's Path" by Tanya Reilly. This post shares so
 
 I really enjoyed the book and I highly recommend it to engineers of all levels. Even if you aren’t at staff+ level it will give you a really good idea of what is expected and a "north star" to aim for in terms of professional and personal development. For staff+ level engineers it contains an enormous amount of great practical advice about how to approach the role. The first edition was only published in 2022, but I wish I had the opportunity to read this earlier in my career! I’m definitely going to be dipping into this book occasionally for guidance in future.
 
-### The three pillars
+## The three pillars
 
 There can be a lot of ambiguity about what is expected of staff+ engineers, and even when the expectation is articulated, it can be difficult to know how to achieve it practically. In particular, I think it can be difficult to understand how to scale your impact from being team-level to organization-level.
 
@@ -22,7 +22,7 @@ This book seeks to give engineers a framework and methodology to approach the ro
 
 The sections of the book are dedicated to these three pillars. Breaking down the role in this way made the book and its advice feel well organized and understandable.
 
-### Big-picture thinking
+## Big-picture thinking
 
 The first pillar focuses on building the skills to see the big picture. Organizations need engineers that can see the big picture and provide context for making good decisions. If all engineers in the organization only have context relevant to their team’s interests and responsibilities, then decision making will always arrive at the local maxima. This means that solutions will be chosen that may be the best for the immediate scope of the team, but perhaps not the best for the organization as a whole.
 
@@ -42,7 +42,7 @@ Providing a technical vision with "guardrails" is a much more efficient use of a
 
 A technical strategy is a plan for how to achieve the vision. The author makes the point that there should be no pressure to innovate here or come up with "insightful game-changing solutions." Good technical strategy is often pretty boring.
 
-### Project execution
+## Project execution
 
 This section deals with the second pillar and covers topics like time management, social capital, leading big projects, and dealing with stalled or blocked projects. As much as you might want to, you can’t do everything and be in control of every detail of a large project. Choosing how to spend time to execute on a project can be challenging, and the book does a good job of describing how and what to prioritize.
 
@@ -58,7 +58,7 @@ The book’s advice for leading big projects was also great, pointing out the ne
 
 When leading big projects there will be times when you are faced with difficulties and are feeling out of your depth. The author suggests that voicing this uncertainty to everyone is generally not a good idea, and that you should find one or two peers that you can be open and unsure with. You need peers that you can be open with about the difficulties and will let you bounce ideas off them for validation.
 
-### Leveling up (others)
+## Leveling up (others)
 
 The final section of the book, dealing with the third pillar, focuses on leveling up others around you and how to be a good influence at scale. I think this was the most helpful section of the book to me personally. I've often struggled to understand practically how to achieve that part of my role. This book made me realize that "mentorship" and leveling up others can take many forms, not just limited to activities with direct interaction.
 
@@ -81,7 +81,7 @@ Much of the advice in this section also focused on making sure that others can w
 
 > Opportunities can be much more valuable than advice. Think about who you’re sponsoring and delegating to. Share the spotlight in your team.
 
-### Final thoughts
+## Final thoughts
 
 This was a great book and I highly recommend giving it a read. It’s given me a lot more confidence, and the way the book broke the role down has made it easier to see what areas I would like to focus on personally.
 

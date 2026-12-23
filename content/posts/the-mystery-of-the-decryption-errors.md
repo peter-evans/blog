@@ -15,7 +15,7 @@ This is the story of a small, gradually increasing rate of decryption errors in 
 Copilot and AI agents have become a big part of my development and investigation workflow, but due to the nature of this bug it wasn't very helpful during investigation.
 However, Copilot *did inadvertently* lead me to the root cause in the end!
 
-### The symptom
+## The symptom
 
 The system in question is a fairly typical backend service written in Go, with data stored in MySQL. Some of the data stored is sensitive and so encrypted at rest.
 It's not really important what this data is, but if the data can't be decrypted correctly there's a fallback path that allows the system to continue functioning.
@@ -36,7 +36,7 @@ Even at a very low rate, that kind of error is concerning! It points to either:
 - the secret key used for decryption is sometimes wrong, or
 - the stored encrypted bytes are sometimes corrupted (or are corrupted after retrieval).
 
-### The first clue
+## The first clue
 
 One of the earliest observations was that when the error occurred, within a single request multiple encrypted fields would always fail decryption together.
 That was important because it suggested the problem wasn’t transitive, in the sense that the decryption could be retried and succeed.
@@ -47,7 +47,7 @@ This strongly suggested the problem was either:
 - something about how values are *retrieved* for that request, or
 - memory reuse / mutation within the process.
 
-### Narrowing down the bug
+## Narrowing down the bug
 
 The investigation went through the kinds of steps you’d expect when debugging something that could be data corruption.
 
@@ -81,7 +81,7 @@ Instrumentation and small refactors verified that the decryption secret being us
 
 *So not a case of "wrong key."*
 
-### The breakthrough
+## The breakthrough
 
 The batch job I created to verify the encrypted data had been scanning the encrypted bytes directly into a `[]byte`.
 I had used Copilot coding agent to help write the transition quickly, so at the time I didn't think much of it, but in the main application code the encrypted bytes were being scanned into a different type.
@@ -89,7 +89,7 @@ That type was a custom type called `Bytes` that implemented the `database/sql` s
 
 When the batch job was modified to use the same `Bytes` scanner type, I was suddenly able to reproduce the decryption errors!💡
 
-### The bug
+## The bug
 
 Many SQL drivers return `[]byte` for binary columns, and *they may reuse the backing array* for performance as they iterate through rows.
 If your `Scan` method simply assigns that slice then you might be keeping a reference to a buffer that the driver will overwrite when scanning the next row.
@@ -108,7 +108,7 @@ This is what was happening:
 The ciphertext length was correct, but the bytes were just wrong!
 That's what was producing our intermittent, confusing decryption failures.
 
-### The fix
+## The fix
 
 The fix was exactly what you’d expect once you know the behaviour—make a defensive copy in `Scan`.
 

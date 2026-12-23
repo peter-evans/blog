@@ -10,7 +10,7 @@ I had a situation recently where I needed to rewrite the first commit message of
 
 To explain the use case more fully, I was writing a GitHub Actions workflow that automatically creates a Jira issue for a pull request. The Jira issue key is then added to the pull request title. In addition, I also wanted to rewrite the first commit message of the pull request branch to include the Jira issue key. This associates it correctly with the Jira issue and allows the commits to be linked to from Jira.
 
-### Rewriting Git commit messages
+## Rewriting Git commit messages
 
 It turns out that there are a number of ways to rewrite Git commit messages, but all of them seem to require interactive commands like `git rebase -i` or `git commit --amend`. Eventually I found a promising solution in [this Stackoverflow answer](https://stackoverflow.com/a/76797054/11934042).🔍 It emulates the behaviour of the interactive command `git commit --fixup=reword:<commit_hash>` to make it non-interactive.
 

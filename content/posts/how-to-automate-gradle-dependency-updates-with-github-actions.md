@@ -10,7 +10,7 @@ Using Gradle's [dependency locking](https://docs.gradle.org/current/userguide/de
 
 See an [example pull request](https://github.com/peter-evans/gradle-auto-dependency-updates/pull/2) using the method outlined in this article.
 
-### Configuring dependency locking
+## Configuring dependency locking
 
 1. Firstly, make sure the gradle wrapper is up to date. This is necessary in order to use the feature preview in the next step.
 
@@ -63,7 +63,7 @@ See an [example pull request](https://github.com/peter-evans/gradle-auto-depende
 
 7. Specify [version ranges](https://docs.gradle.org/current/userguide/single_versions.html) for your dependencies. The range should include all versions that you are happy to accept version updates for. For example, `1.2.+` for just patch updates, `1.+` for minor updates, and `+` to include major version updates.
 
-### Automate dependency updates
+## Automate dependency updates
 
 Add the following GitHub Actions workflow to periodically create a pull request containing dependency updates.
 The following example uses the [create-pull-request](https://github.com/peter-evans/create-pull-request) action and executes once a week.

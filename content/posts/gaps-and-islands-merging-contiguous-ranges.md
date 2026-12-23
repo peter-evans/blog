@@ -17,7 +17,7 @@ Requirements for my particular use case:
 - Merge the islands (rows of contiguous ranges) into a single row.
 - Perform the merge and update the table in a single SQL transaction to avoid race conditions with concurrent processes.
 
-### Solution
+## Solution
 
 This is the table we'll use for the following examples.
 `set_id` is a set of ranges, and the merge operation targets a specific set.
@@ -35,7 +35,7 @@ CREATE TABLE ranges (
 );
 ```
 
-#### Identify islands
+### Identify islands
 
 Identifying islands is done in two steps.
 The first step adds the column `island_start`, marking the start of an island.
@@ -106,7 +106,7 @@ Here is an example result, showing four islands with their unique IDs.
 |      1 |      55 |    60 |            1 |         4 |
 |      1 |      61 |    80 |            0 |         4 |
 
-#### Merge islands
+### Merge islands
 
 Once each row has an ID, identifying what island it belongs to, the next step is straightforward.
 We group by `island_id` and find the `MIN` and `MAX` of the contiguous ranges.
@@ -148,7 +148,7 @@ Here is the result, showing the four merged islands.
 |      1 |      45 |    50 |
 |      1 |      55 |    80 |
 
-#### Update islands
+### Update islands
 
 Updating the table with the merged rows takes place in two steps.
 Firstly, any rows that were identified as not being the start of an island can be deleted.

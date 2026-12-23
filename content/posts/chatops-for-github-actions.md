@@ -10,7 +10,7 @@ keywords: ["github", "github actions", "chatops", "slash command", "pull request
 
 While GitHub Actions has many ways to trigger workflows based on events that occur in a repository, it doesn't have a particularly straightforward way to manually trigger a workflow.
 
-### Manually triggering workflows
+## Manually triggering workflows
 
 You *can* trigger workflows manually by configuring them to listen for the [`repository_dispatch`](https://docs.github.com/en/actions/reference/events-that-trigger-workflows#repository_dispatch) event, and then sending a call to the GitHub API. I found myself using this method a lot to test actions I was developing. The main problem with this was the awkwardness of calling the API using curl.
 
@@ -18,7 +18,7 @@ Another way to trigger workflows is to configure a workflow on the [`issue_comme
 
 I wanted to develop something that was a combination of these two methods.
 
-### Slash Command Dispatch
+## Slash Command Dispatch
 
 [Slash Command Dispatch](https://github.com/peter-evans/slash-command-dispatch) is a GitHub action that facilitates "ChatOps" by creating repository dispatch events for slash commands. 
 
@@ -28,15 +28,15 @@ Dispatching commands to be processed elsewhere keeps the workflow queue moving q
 
 <img src="/img/slash-command-dispatch.png" alt="Slash Command Dispatch" width="550">
 
-### Demos
+## Demos
 
 See the [demos section](https://github.com/peter-evans/slash-command-dispatch#demos) of the [slash-command-dispatch](https://github.com/peter-evans/slash-command-dispatch) README for a number of live demos.
 
-### Getting started
+## Getting started
 
 Follow this guide to get started with a working `/example` command.
 
-#### Command processing setup
+### Command processing setup
 
 1. Create a new repository called, for example, `slash-command-processor`.
    This will be the repository that commands are dispatched to for processing.
@@ -69,7 +69,7 @@ Follow this guide to get started with a working `/example` command.
 
 Command processing setup is complete! Now we need to setup command dispatch for our `/example` command.
 
-#### Command dispatch setup
+### Command dispatch setup
 
 1. Choose a repository or create a new repository to dispatch commands from.
    This will be the repository where issue and pull request comments will be monitored for slash commands.
@@ -103,7 +103,7 @@ Command processing setup is complete! Now we need to setup command dispatch for 
 
 Command dispatch setup is complete! Now let's test our `/example` command.
 
-#### Testing the command
+### Testing the command
 
 1. Create a new GitHub Issue in the repository you chose to dispatch commands from.
 

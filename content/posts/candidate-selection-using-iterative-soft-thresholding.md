@@ -2,7 +2,7 @@
 title: "Candidate Selection Using Iterative Soft-Thresholding"
 date: 2017-06-21T15:47:07+09:00
 author: Peter Evans
-description: "Candidate Selection Using Iterative Soft-Thresholding"
+description: "Selecting the statistically best candidates from a sorted list with iterative soft-thresholding instead of a hard threshold"
 keywords: ["candidate selection", "iterative", "soft thresholding", "python", "algorithm", "statistics"]
 ---
 
@@ -12,13 +12,13 @@ In the following example the best candidates are selected from a sorted list. Se
 
 ![HardVsSoftThresholding](/img/hard-vs-soft-thresholding.png)
 
-### How the algorithm works
+## How the algorithm works
 
 In each iteration the algorithm compares the mean and the median of the values remaining in the list. Any values higher than the minimum of the mean and median are discarded. The process is repeated until exit conditions are satisfied or until there is only one value remaining.
 
 ![CompareMeanMedian](/img/compare-mean-median.png)
 
-### Sample code
+## Sample code
 
 The following sample python code is a simple example to demonstrate how iterative soft-thresholding can be implemented. The sorted list values are randomly generated on each execution of the script. Executing a number of times shows how the number of selected candidates varies based on the distribution.
 
@@ -94,7 +94,7 @@ Remaining candidates: 3
 Selected candidates: [2, 3, 4]
 ```
 
-### Fine tuning
+## Fine tuning
 
 The maximum number of candidates can be modified in the sample code. The output of the algorithm will be any number of candidates up to this value.
 ```python

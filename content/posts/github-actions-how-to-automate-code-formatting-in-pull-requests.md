@@ -10,7 +10,7 @@ keywords: ["github", "github actions", "pull request", "automation", "code forma
 
 Many programming languages have auto-formatting tools. The most common way to use these is client-side, either using git-hooks to format on `pre-commit`, or text editor plugins that format on save. Since they run client-side they all rely on engineers setting these tools up correctly. Failing to format before raising pull requests often means that checks will fail and corrections will need to be made. Wouldn't it be great to have automated code formatting of pull request branches.
 
-### Automated code formatting of pull request branches
+## Automated code formatting of pull request branches
 
 With a lot of trial and error, I discovered this is possible using an `on: pull_request` workflow in GitHub Actions. The following example uses the [autopep8](https://github.com/peter-evans/autopep8) action to format Python code.
 
@@ -57,7 +57,7 @@ How it works:
 <span class="pl-s">          git commit -am "Automated changes"</span>
 <span class="pl-s">          git push</span></pre></div>
 
-### Further examples
+## Further examples
 
 Automated Python code formatting with [Black](https://github.com/psf/black) via [Black-action](https://github.com/lgeiger/black-action).
 
