@@ -183,10 +183,27 @@ pre code {
 .single .datef {
 	margin-bottom: 40px;
 }
+/* Post titles are <h1> but keep the size and spacing they had as <h2>. */
+.single article > h1 {
+	font-size: 45px;
+	margin-top: 0.83em;
+}
 .far span,
 .fas span,
 .fab span {
 	display: none;
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
 
 header {

@@ -1,5 +1,6 @@
 {{ define "main" }}
     <div class="container home"> 
+        <h1 class="visually-hidden">{{ .Title }}</h1>
         {{ range .Pages.ByDate.Reverse }}
         <article>
             <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>

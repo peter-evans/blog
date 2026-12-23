@@ -1,7 +1,7 @@
 {{ define "main" }}
     <div class="container single">
         <article>
-            <h2>{{ .Title }}</h2>
+            <h1>{{ .Title }}</h1>
             <div class="datef">{{ .Date.Format "Monday, January 2, 2006" }} · {{ .ReadingTime }} min read</div>
             {{ .Content }}
         </article>

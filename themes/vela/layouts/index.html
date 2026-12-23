@@ -1,5 +1,6 @@
 {{ define "main" }}
     <div class="container home"> 
+        <h1 class="visually-hidden">{{ site.Title }}</h1>
         {{ range where site.RegularPages "Section" "posts" }}
         <article>
             <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
