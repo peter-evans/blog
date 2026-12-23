@@ -28,7 +28,7 @@ Few engineers enjoy writing documentation so what is the minimum we need to docu
 
 ## Lightweight Architecture Decision Records
 
-The idea of recording architecture decisions has been written about in various forms for a while, but a version was proposed in [this excellent blog post](http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions) by Michael Nygard.
+The idea of recording architecture decisions has been written about in various forms for a while, but a version was proposed in [this excellent blog post](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) by Michael Nygard.
 
 >*"An architecture decision record is a short text file in a format similar to an Alexandrian pattern that describes a set of forces and a single decision in response to those forces."*
 
@@ -72,4 +72,4 @@ Here is an example template.
 ## Real-world example
 
 This is a real-world example of using Lightweight Architecture Decision Records by [GOV.UK](https://www.gov.uk/) for their migration to AWS.
-https://github.com/alphagov/govuk-aws/tree/master/docs/architecture/decisions
+https://github.com/alphagov/govuk-aws/tree/main/docs/architecture/decisions

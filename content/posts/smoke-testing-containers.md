@@ -34,13 +34,13 @@ This is where smoke tests can save us from causing a serious fire!
 
 There are various ways to smoke test containers but I will outline a couple of techniques using [CircleCI](https://circleci.com/).
 CircleCI is probably the trickiest I've experienced due to the way they isolate the job container from the Docker build when using the `docker` executor type.
-There is an option to avoid this by using the [`machine` executor type](https://circleci.com/docs/2.0/executor-types/#using-machine) that runs jobs in a dedicated, ephemeral VM.
+There is an option to avoid this by using the [`machine` executor type](https://circleci.com/docs/guides/execute/executor-intro/#linux-vm) that runs jobs in a dedicated, ephemeral VM.
 However, they warn that this method may incur additional fees in a future pricing update.
 So the following techniques assume use of the `docker` executor type.
 
 ### Networking containers
 
-To [run Docker commands](https://circleci.com/docs/2.0/building-docker-images/) you must specify the `setup_remote_docker` key to create a remote Docker environment.
+To [run Docker commands](https://circleci.com/docs/guides/execute/building-docker-images/) you must specify the `setup_remote_docker` key to create a remote Docker environment.
 This is completely isolated from your job container so if, for example, you attempt to curl a running Docker container you will find it has no connectivity.
 
 ```bash
@@ -70,7 +70,7 @@ Using `curl` or [dockerize](https://github.com/jwilder/dockerize) to simply chec
 Those tools do, however, perform a necessary role of making sure that the service is up and running before we execute further tests.
 
 Smoke tests can take whatever form you like provided they are executable via a container.
-The following example demonstrates executing a [Postman](https://www.getpostman.com/) collection of smoke tests with the [postman/newman](https://hub.docker.com/r/postman/newman) Docker image.
+The following example demonstrates executing a [Postman](https://www.postman.com/) collection of smoke tests with the [postman/newman](https://hub.docker.com/r/postman/newman) Docker image.
 Note that in order to make our test files (in this case a JSON Postman collection) available to the test executor we create a separate container to store them.
 This container defines a volume at the path we want our test files to be accessible in the executor container.
 That volume is then mounted in the executor container using the `--volumes-from` flag to make the test files available at runtime.

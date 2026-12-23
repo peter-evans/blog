@@ -175,4 +175,4 @@ WHERE
 
 That completes all the steps necessary to execute a merge of contiguous ranges in a single PostgreSQL transaction.
 See [gaps-and-islands](https://github.com/peter-evans/gaps-and-islands) for a complete example.
-You can also check out the example in [dbfiddle](https://dbfiddle.uk/?rdbms=postgres_12&fiddle=cd6bae615d8caa90eff0fd275e292cb5).
+You can also check out the example in [dbfiddle](https://dbfiddle.uk/Zaqp8NMM).

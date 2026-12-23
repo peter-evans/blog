@@ -18,7 +18,7 @@ See an [example pull request](https://github.com/peter-evans/gradle-auto-depende
     gradle wrapper --gradle-version 6.5
     ```
 
-2. Enable the `ONE_LOCKFILE_PER_PROJECT` feature preview in *settings.gradle.kts*. You can read more about this feature [here](https://docs.gradle.org/current/userguide/dependency_locking.html#single_lock_file_per_project).
+2. Enable the `ONE_LOCKFILE_PER_PROJECT` feature preview in *settings.gradle.kts*. You can read more about this feature [here](https://docs.gradle.org/6.5/userguide/dependency_locking.html#single_lock_file_per_project).
 
     ```
     rootProject.name = "example-api"
@@ -26,7 +26,7 @@ See an [example pull request](https://github.com/peter-evans/gradle-auto-depende
     enableFeaturePreview("ONE_LOCKFILE_PER_PROJECT")
     ```
 
-3. Add the following section to *build.gradle.kts* to version lock all configurations. See the [documentation here](https://docs.gradle.org/current/userguide/dependency_locking.html#enabling_locking_on_configurations) if you would like to customise this for specific configurations.
+3. Add the following section to *build.gradle.kts* to version lock all configurations. See the [documentation here](https://docs.gradle.org/current/userguide/dependency_locking.html#sec:dependency-locking) if you would like to customise this for specific configurations.
 
     ```
     dependencyLocking {
@@ -68,7 +68,7 @@ See an [example pull request](https://github.com/peter-evans/gradle-auto-depende
 Add the following GitHub Actions workflow to periodically create a pull request containing dependency updates.
 The following example uses the [create-pull-request](https://github.com/peter-evans/create-pull-request) action and executes once a week.
 
-Note that if you want pull requests created by this action to trigger checks then a repo scoped [PAT](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) should be used instead of the default `GITHUB_TOKEN`.
+Note that if you want pull requests created by this action to trigger checks then a repo scoped [PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) should be used instead of the default `GITHUB_TOKEN`.
 It is *highly recommended* to make sure checks run and build the new pull request in CI.
 This will verify that the dependency versions in the new lockfile will build and pass tests.
 
