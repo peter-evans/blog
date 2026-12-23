@@ -151,7 +151,7 @@ cite {
 }
 img {
 	max-width: 100%;
-	max-height: auto;
+	height: auto;
 	display: block;
 	margin-top: 30px;
 	margin-bottom: 25px;
