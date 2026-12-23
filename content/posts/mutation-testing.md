@@ -9,7 +9,7 @@ keywords: ["mutation testing", "code quality", "stryker", "javascript"]
 Mutation testing is a type of testing designed to assess the quality of unit tests.
 This method is also sometimes described as "fault based testing" as it deliberately creates faults in software.
 
-#### How mutation testing frameworks work
+## How mutation testing frameworks work
 
 1. Small syntactic changes are made to the application code. Each change, or mutation, is applied to a separate copy of the code thus creating many versions. These versions of the application code are described as "mutants."
 2. The unit test suite is run against the original application code and all the mutant copies.
@@ -29,7 +29,7 @@ Ran all tests for this mutant.
 Mutant survived!
 ```
 
-### Why use mutation testing?
+## Why use mutation testing?
 
 For engineers, mutation testing is a great tool to support the development of unit test suites. 
 In both Test Driven Development (TDD) and writing unit tests after development, mutation testing helps fill in gaps in test suites.
@@ -42,11 +42,11 @@ Code quality is often crudely evaluated by the unit test suite coverage of a cod
 However, code coverage is a very poor indictor of the quality of the codebase and its test suite.
 Mutation testing can provide a metric, albeit not perfect, for the quality of unit testing that is verifiable without needing to look directly at the code itself.
 
-### Mutation Testing Frameworks
+## Mutation Testing Frameworks
 
 See [here](https://github.com/theofidry/awesome-mutation-testing) for a good list of frameworks for many different languages.
 
-### Mutation testing with [Stryker](https://stryker-mutator.io/)
+## Mutation testing with [Stryker](https://stryker-mutator.io/)
 
 The following is an example using [Stryker](https://stryker-mutator.io/), a mutation testing framework for the JavaScript ecosystem.
 The System under test (SUT) is a Node.js module containing a simple function that returns the longest word in a sentence.
@@ -132,7 +132,7 @@ describe('longest word', function() {
 });
 ```
 
-### Mutation testing in production
+## Mutation testing in production
 
 If you have a large codebase you will soon find that testing against hundreds or thousands of mutants takes a long time!
 Rather than hooking it directly in to your CI pipeline you might consider running the process once per night.

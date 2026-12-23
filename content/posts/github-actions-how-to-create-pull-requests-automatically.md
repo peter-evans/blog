@@ -8,7 +8,7 @@ keywords: ["github", "github actions", "workflow", "pull request", "automation",
 
 Introducing one of the first GitHub Actions I wrote and [published to the GitHub Marketplace](https://github.com/marketplace/actions/create-pull-request). A generic action to automatically create a pull request for changes to your repository in the Actions workspace.
 
-### create-pull-request
+## create-pull-request
 
 Changes to a repository in the Actions workspace persist between steps in a workflow.
 The [create-pull-request](https://github.com/peter-evans/create-pull-request) action is designed to be used in conjunction with other steps that modify or add files to your repository.
@@ -32,7 +32,7 @@ There are many interesting use cases for this type of action, such as...
 - Static analysis/fixes
 - Scheduled process management
 
-### Basic example workflow
+## Basic example workflow
 
 Here is simple example that adds a dated report to a repository and raises a pull request.
 
@@ -61,7 +61,7 @@ This is an example of what pull requests created with the action look like on Gi
 
 <img src="/img/pull-request-example.png" alt="Pull Request Example" width="700">
 
-### Example workflow to automate periodic dependency updates
+## Example workflow to automate periodic dependency updates
 
 This pattern will work well for updating any kind of static content from an external source.
 The following example workflow executes once a week and will create a pull request for any new npm dependency updates. 
@@ -118,7 +118,7 @@ The above workflow works best in combination with a build workflow triggered on 
       - <span class="pl-ent">run</span>: <span class="pl-s">npm run test</span>
       - <span class="pl-ent">run</span>: <span class="pl-s">npm run build</span></pre></div>
 
-### Further examples and documentation
+## Further examples and documentation
 
 For further examples of how create-pull-request action can be used, please see the [list of examples](https://github.com/peter-evans/create-pull-request/blob/master/docs/examples.md) in the documentation.
 

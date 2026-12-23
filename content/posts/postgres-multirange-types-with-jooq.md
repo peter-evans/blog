@@ -27,7 +27,7 @@ UPDATE example_table SET id_ranges = id_ranges + '{[21, 24]}' RETURNING *;
 (1 row)
 ```
 
-### Using with jOOQ
+## Using with jOOQ
 
 As of writing, support for multirange types is [not yet available in jOOQ](https://github.com/jOOQ/jOOQ/issues/13172).
 The good news is that jOOQ has support for defining custom bindings and converters to work with these types.

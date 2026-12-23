@@ -15,7 +15,7 @@ In this post I want to touch on some of the technical aspects of implementing th
 There are plenty of articles that deal with the basics of using this API.
 So, instead, I want to highlight some edge cases and considerations for delivering a well-rounded implementation.
 
-### Payload limits
+## Payload limits
 
 The API has a 40MiB payload limit, which I think applies to all the endpoints, although you are only likely to notice it when creating large git blobs or trees.
 As of writing, this limit is not officially documented.
@@ -47,7 +47,7 @@ Chunk the tree objects and create a tree per chunk in a chain, each referencing 
   }
 ```
 
-### Rate limits
+## Rate limits
 
 For most implementations it will probably make sense to implement blob creation with concurrency.
 Trees with a large number of blobs could take a long time to process in series.
@@ -80,7 +80,7 @@ There are many ways this could be done, depending on your language and/or framew
   )
 ```
 
-### Empty commits
+## Empty commits
 
 For some implementations it may be necessary to handle the creation of empty commits.
 This can be done by setting the `tree` to the parent commit's tree.
@@ -98,7 +98,7 @@ This can be done by setting the `tree` to the parent commit's tree.
   })
 ```
 
-### Submodules
+## Submodules
 
 To create commits containing changes to a submodules' commit SHA, create a tree object with type `commit`.
 
@@ -111,7 +111,7 @@ To create commits containing changes to a submodules' commit SHA, create a tree 
   }
 ```
 
-### Symlinks
+## Symlinks
 
 To handle changes to symlinks, create a blob and make sure to read the symlink's link.
 An easy coding mistake would be for the file IO code to follow the symlink path and read the content of the target.
@@ -127,7 +127,7 @@ An easy coding mistake would be for the file IO code to follow the symlink path 
   })
 ```
 
-### Complete example
+## Complete example
 
 That wraps up some of the edge cases I experienced when working on my own implementation.
 Check out [create-pull-request](https://github.com/peter-evans/create-pull-request) for the full source code of the snippets.

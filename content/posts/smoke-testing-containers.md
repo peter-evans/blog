@@ -18,7 +18,7 @@ With smoke tests we can address basic questions, such as...
 - Are interfaces accessible?
 - Do the main features appear to work?
 
-### But I already have unit tests!
+## But I already have unit tests!
 
 Unit tests and other types of testing that run before the final artifact is produced will not catch problems with packaging.
 Smoke tests are executed against the final artifact that will be published and/or deployed to a QA environment.
@@ -30,7 +30,7 @@ This is where smoke tests can save us from causing a serious fire!
 
 ![Burning Docker](/img/burning-docker.jpg)
 
-### Smoke testing Docker containers with CircleCI
+## Smoke testing Docker containers with CircleCI
 
 There are various ways to smoke test containers but I will outline a couple of techniques using [CircleCI](https://circleci.com/).
 CircleCI is probably the trickiest I've experienced due to the way they isolate the job container from the Docker build when using the `docker` executor type.
@@ -38,7 +38,7 @@ There is an option to avoid this by using the [`machine` executor type](https://
 However, they warn that this method may incur additional fees in a future pricing update.
 So the following techniques assume use of the `docker` executor type.
 
-#### Networking containers
+### Networking containers
 
 To [run Docker commands](https://circleci.com/docs/2.0/building-docker-images/) you must specify the `setup_remote_docker` key to create a remote Docker environment.
 This is completely isolated from your job container so if, for example, you attempt to curl a running Docker container you will find it has no connectivity.
@@ -64,7 +64,7 @@ An similar example using the Docker image [jwilder/dockerize](https://hub.docker
 <span class="pl-s">      docker run -d –name my-service my-service</span>
 <span class="pl-s">      docker run –network container:my-service jwilder/dockerize -wait http://localhost:8080/healthcheck -timeout 120s -wait-retry-interval 5s</span></pre></div>
 
-#### Custom smoke tests
+### Custom smoke tests
 
 Using `curl` or [dockerize](https://github.com/jwilder/dockerize) to simply check for a `200 OK` response will most likely not be enough to adequately smoke test our container.
 Those tools do, however, perform a necessary role of making sure that the service is up and running before we execute further tests.

@@ -14,7 +14,7 @@ kdef was designed to support being run in a CI-CD environment, allowing teams to
 
 ![kdef demo](/img/kdef-demo.gif)
 
-### Features
+## Features
 
 - Definition support for:
     - Topics
@@ -25,7 +25,7 @@ kdef was designed to support being run in a CI-CD environment, allowing teams to
 - TLS and SASL mechanisms (PLAIN, SCRAM, AWS_MSK_IAM)
 - CLI scripting support (input via stdin, JSON output, etc.)
 
-### Highlights
+## Highlights
 
 kdef shows a diff of exactly what is changing. This allows a dry-run of the changes to be reviewed easily before being applied.
 
@@ -106,6 +106,6 @@ JSON output from kdef being piped to jq:
 kdef apply "definitions/topic/*.yml" --dry-run --json-output | jq -r '.[] | "\(.local.metadata.name):\n\(.diff)"'
 ```
 
-### Documentation
+## Documentation
 
 See the [manual](https://peter-evans.github.io/kdef) for installation, configuration and usage instructions.

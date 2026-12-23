@@ -12,7 +12,7 @@ keywords: ["lightweight", "architecture", "decision", "records", "software docum
 — ["Lightweight Architecture Decision Records", ThoughtWorks Technology Radar](https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records)
 
 
-### Making architecture and design decisions
+## Making architecture and design decisions
 
 In my experience architecture decisions are often made verbally while gathered around a whiteboard.
 This is a great way to hash out the design while you’re still exploring the architecture.
@@ -26,7 +26,7 @@ These days many teams favour highly readable code and tests rather than writing 
 Few engineers enjoy writing documentation so what is the minimum we need to document to maintain an effective record of architecture decisions?
 
 
-### Lightweight Architecture Decision Records
+## Lightweight Architecture Decision Records
 
 The idea of recording architecture decisions has been written about in various forms for a while, but a version was proposed in [this excellent blog post](http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-decisions) by Michael Nygard.
 
@@ -59,7 +59,7 @@ Here is an example template.
 ```
 
 
-### Tips for using Lightweight Architecture Decision Records
+## Tips for using Lightweight Architecture Decision Records
 
 - Use markdown and store along with the component it relates to in source control
 - Number the files sequentially
@@ -69,7 +69,7 @@ Here is an example template.
 - When you make a decision document it immediately!
 
 
-### Real-world example
+## Real-world example
 
 This is a real-world example of using Lightweight Architecture Decision Records by [GOV.UK](https://www.gov.uk/) for their migration to AWS.
 https://github.com/alphagov/govuk-aws/tree/master/docs/architecture/decisions

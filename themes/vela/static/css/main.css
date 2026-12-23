@@ -196,6 +196,15 @@ pre code {
 	font-size: 45px;
 	margin-top: 0.83em;
 }
+/* Post sections are <h2> and <h3> but keep the size and spacing they had as <h3> and <h4>. */
+.single article h2 {
+	font-size: 35px;
+	margin-top: 1em;
+}
+.single article h3 {
+	font-size: 30px;
+	margin-top: 1.33em;
+}
 .far span,
 .fas span,
 .fab span {

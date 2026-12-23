@@ -9,12 +9,12 @@ keywords: ["docker", "docker compose", "container", "healthcheck", "dockerize"]
 The [healthcheck](https://docs.docker.com/compose/compose-file/compose-file-v2/#healthcheck) property was originally introduced in the 2.1 Compose file format and is now part of the [Compose Specification](https://github.com/compose-spec/compose-spec/blob/master/spec.md) used by recent versions of Docker Compose.
 This allows a check to be configured in order to determine whether or not containers for a service are "healthy."
 
-### How can I wait for container X before starting Y?
+## How can I wait for container X before starting Y?
 
 This is a common problem and in earlier versions of docker-compose requires the use of additional tools and scripts such as [wait-for-it](https://github.com/vishnubob/wait-for-it) and [dockerize](https://github.com/jwilder/dockerize).
 Using the `healthcheck` parameter the use of these additional tools and scripts is often no longer necessary.
 
-### Waiting for PostgreSQL to be "healthy"
+## Waiting for PostgreSQL to be "healthy"
 
 A particularly common use case is a service that depends on a database, such as PostgreSQL.
 We can configure docker-compose to wait for the PostgreSQL container to startup and be ready to accept requests before continuing.
@@ -37,7 +37,7 @@ depends_on:
     condition: service_healthy
 ```
 
-### Waiting for PostgreSQL before starting Kong
+## Waiting for PostgreSQL before starting Kong
 
 In this complete example docker-compose waits for the PostgreSQL service to be "healthy" before starting [Kong](https://getkong.org/), an open-source API gateway. It also waits for an additional ephemeral container to complete Kong's database migration process.
 
