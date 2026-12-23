@@ -1,13 +1,10 @@
 baseUrl = "https://peterevans.dev/"
-languageCode = "en-us"
+locale = "en-US"
 title = "The blog of Peter Evans"
 theme = "vela"
 disableKinds = ["taxonomy"]
 enableEmoji = true
-pygmentsCodeFences = true
-pygmentsUseClasses = true
 canonifyURLs = true
-rssLimit = 20
 
 [params]
     author = "Peter Evans"
@@ -16,3 +13,9 @@ rssLimit = 20
 
 [markup.goldmark.renderer]
 unsafe = true
+
+[markup.highlight]
+noClasses = false
+
+[services.rss]
+limit = 20
