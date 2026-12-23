@@ -1,38 +1,48 @@
-<script type="application/ld+json">
-    {
-        "@context" : "https://schema.org",
-        "@type" : "BlogPosting",
-        "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "{{ .Site.BaseURL }}"
-        },
-        "articleSection" : "{{ if .Section }}{{ .Section }}{{ else }}Home{{end}}",
-        "url" : "{{ .Permalink }}",
-        "name" : "{{ .Title }}",
-        "headline" : "{{ .Title }}",
-        "description" : "{{if .IsHome}}{{ $.Site.Params.description }}{{else}}{{.Description}}{{end}}",
-        "inLanguage" : "en-US",
-        "wordCount" : "{{ .WordCount }}",
-        "keywords" : [ {{ range .Keywords }}"{{ . }}",{{ end }}{{ range .Site.Params.keywords }}"{{ . }}",{{ end }}"blog" ],
-        "thumbnailUrl" : "{{ .Site.BaseURL }}img/og-image.jpg",
-        "image" : {
-            "@type": "ImageObject",
-            "url": "{{ .Site.BaseURL }}img/og-image.jpg"
-        },
-        "author" : {
-            "@type": "Person",
-            "name": "{{ .Site.Params.Author }}"
-        },
-        "publisher": {
-            "@type": "Person",
-            "name": "{{ .Site.Params.Author }}"
-        },
-        "copyrightHolder" : {
-            "@type": "Person",
-            "name": "{{ .Site.Params.Author }}"
-        },
-        "copyrightYear" : "{{ .Date.Format "2006" }}",
-        "dateModified" : "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-        "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"
-    }
-    </script>
+{{- /*
+  JSON-LD: BlogPosting on posts, WebSite on the homepage, nothing elsewhere.
+  jsonify always produces valid JSON and escapes <, > and &, so its output is
+  safe to mark as JS inside the script element.
+*/ -}}
+{{- $author := dict "@type" "Person" "name" site.Params.author }}
+{{- $data := dict }}
+{{- if .IsPage }}
+  {{- $keywords := slice }}
+  {{- range .Keywords }}{{ $keywords = $keywords | append . }}{{ end }}
+  {{- range site.Params.keywords }}{{ $keywords = $keywords | append . }}{{ end }}
+  {{- $keywords = $keywords | append "blog" }}
+  {{- $image := "img/og-image.jpg" | absURL }}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "url" .Permalink
+    "name" .Title
+    "headline" .Title
+    "description" .Description
+    "articleSection" .Section
+    "inLanguage" site.Language.Locale
+    "wordCount" .WordCount
+    "keywords" $keywords
+    "thumbnailUrl" $image
+    "image" (dict "@type" "ImageObject" "url" $image)
+    "author" $author
+    "publisher" $author
+    "copyrightHolder" $author
+    "copyrightYear" .Date.Year
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  }}
+{{- else if .IsHome }}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "url" .Permalink
+    "description" site.Params.description
+    "inLanguage" site.Language.Locale
+    "author" $author
+  }}
+{{- end }}
+{{- with $data }}
+    <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end -}}
