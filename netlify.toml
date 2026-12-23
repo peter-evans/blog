@@ -7,3 +7,20 @@
 
 [context.production.environment]
   HUGO_ENV = "production"
+
+# Deploy previews and branch deploys use their own URL as the base URL.
+# Otherwise canonifyURLs points their pages at production's CSS, fonts and
+# images, and the browser blocks production's fonts as cross-origin.
+[context.deploy-preview]
+  command = "hugo -b $DEPLOY_PRIME_URL"
+
+[context.branch-deploy]
+  command = "hugo -b $DEPLOY_PRIME_URL"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

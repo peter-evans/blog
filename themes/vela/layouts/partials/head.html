@@ -29,12 +29,10 @@
     <link href="{{ .Permalink }}" rel="canonical">
     {{ with site.Home.OutputFormats.Get "RSS" }}<link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="The blog of Peter Evans" />{{ end }}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Roboto&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link href="/fonts/roboto/roboto-v51-latin-regular.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+    <link href="/fonts/montserrat/montserrat-v31-latin-regular.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
     <link href="/css/main.css" rel="stylesheet">
     <link href="/css/syntax.css" rel="stylesheet">
-    <link href="/css/all.min.css" rel="stylesheet">
     {{- partial "structured-data" . }}
 
 </head>

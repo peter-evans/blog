@@ -1,0 +1,22 @@
+{{- /*
+  Renders Markdown images like Hugo's built-in render hook, and adds:
+
+  - width and height for images in the project's static directory, read from
+    the file, so that browsers reserve the image's space before it loads
+  - loading="lazy" and decoding="async"
+
+  CSS scales an image down to fit with max-width: 100% and height: auto.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $size := false -}}
+{{- if and (not $u.IsAbs) (not $u.Host) (strings.HasPrefix $u.Path "/") -}}
+	{{- $file := path.Join "static" $u.Path -}}
+	{{- if and (in (slice ".gif" ".jpeg" ".jpg" ".png" ".webp") (lower (path.Ext $file))) (fileExists $file) -}}
+		{{- $size = images.Config $file -}}
+	{{- end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"
+	{{- with .Title }} title="{{ . }}"{{ end }}
+	{{- with $size }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async">
+{{- /**/ -}}

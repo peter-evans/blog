@@ -8,7 +8,7 @@ keywords: ["staff", "engineer", "path", "book", "tanya", "reilly"]
 
 I recently read "The Staff Engineer's Path" by Tanya Reilly. This post shares some thoughts and highlights some points I found interesting about the book.
 
-<img src="/img/the-staff-engineers-path.jpg" alt="The Staff Engineer's Path" width="250">
+<img src="/img/the-staff-engineers-path.jpg" alt="The Staff Engineer's Path" width="250" height="375" loading="lazy" decoding="async">
 
 I really enjoyed the book and I highly recommend it to engineers of all levels. Even if you aren’t at staff+ level it will give you a really good idea of what is expected and a "north star" to aim for in terms of professional and personal development. For staff+ level engineers it contains an enormous amount of great practical advice about how to approach the role. The first edition was only published in 2022, but I wish I had the opportunity to read this earlier in my career! I’m definitely going to be dipping into this book occasionally for guidance in future.
 
@@ -18,7 +18,7 @@ There can be a lot of ambiguity about what is expected of staff+ engineers, and 
 
 This book seeks to give engineers a framework and methodology to approach the role. It unpacks the staff+ engineer role into three pillars of, big-picture thinking, execution, and leveling up (others). The pillars require a solid foundation of technical knowledge and experience, and together they will lead to achieving greater impact.
 
-<img src="/img/the-three-pillars.png" alt="the three pillars">
+<img src="/img/the-three-pillars.png" alt="the three pillars" width="465" height="300" loading="lazy" decoding="async">
 
 The sections of the book are dedicated to these three pillars. Breaking down the role in this way made the book and its advice feel well organized and understandable.
 
