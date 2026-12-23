@@ -2,7 +2,7 @@
 title: "Lightweight Architecture Decision Records"
 date: 2018-05-24T15:47:59+09:00
 author: Peter Evans
-description: "Lightweight Architecture Decision Records"
+description: "How to record architecture decisions, along with their context and consequences, in short text files kept in source control"
 keywords: ["lightweight", "architecture", "decision", "records", "software documentation", "markdown"]
 ---
 

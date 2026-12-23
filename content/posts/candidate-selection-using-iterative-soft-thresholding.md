@@ -2,7 +2,7 @@
 title: "Candidate Selection Using Iterative Soft-Thresholding"
 date: 2017-06-21T15:47:07+09:00
 author: Peter Evans
-description: "Candidate Selection Using Iterative Soft-Thresholding"
+description: "Selecting the statistically best candidates from a sorted list with iterative soft-thresholding instead of a hard threshold"
 keywords: ["candidate selection", "iterative", "soft thresholding", "python", "algorithm", "statistics"]
 ---
 
