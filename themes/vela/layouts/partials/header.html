@@ -3,12 +3,13 @@
         <ul class="left-nav">
             <li><a href="{{ site.Home.RelPermalink }}">{{ .Site.Title }}</a></li>
         </ul>
+        {{ "<!-- Icons: Font Awesome Free 5.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0 License) -->" | safeHTML }}
         <ul class="right-nav">
-            <li><a class="fab fa-twitter" href="https://twitter.com/peterevans0" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><span>Twitter</span></a></li>
-            <li><a class="fab fa-github" href="https://github.com/peter-evans" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span>GitHub</span></a></li>
-            <li><a class="fab fa-linkedin" href="https://www.linkedin.com/in/peter-evans" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span></a></li>
-            <li><a class="far fa-envelope" href="mailto:mail@peterevans.dev" aria-label="Email"><span>Email</span></a></li>
-            {{ with site.Home.OutputFormats.Get "RSS" }}<li><a href="{{ .RelPermalink }}" class="fas fa-rss" aria-label="RSS Feed"><span>RSS</span></a></li>{{ end }}
+            <li><a href="https://twitter.com/peterevans0" target="_blank" rel="noopener noreferrer" aria-label="Twitter">{{ partial "icon.html" "twitter" }}</a></li>
+            <li><a href="https://github.com/peter-evans" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{{ partial "icon.html" "github" }}</a></li>
+            <li><a href="https://www.linkedin.com/in/peter-evans" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>
+            <li><a href="mailto:mail@peterevans.dev" aria-label="Email">{{ partial "icon.html" "envelope" }}</a></li>
+            {{ with site.Home.OutputFormats.Get "RSS" }}<li><a href="{{ .RelPermalink }}" aria-label="RSS Feed">{{ partial "icon.html" "rss" }}</a></li>{{ end }}
         </ul>
     </nav>
 </header>

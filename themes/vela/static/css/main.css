@@ -215,10 +215,11 @@ pre code {
 	font-size: 30px;
 	margin-top: 1.33em;
 }
-.far span,
-.fas span,
-.fab span {
-	display: none;
+/* Inline SVG icons, aligned like Font Awesome's icon font. */
+.icon {
+	vertical-align: -0.125em;
+	overflow: visible;
+	fill: currentColor;
 }
 .visually-hidden {
 	position: absolute;
