@@ -8,7 +8,7 @@
             <li><a class="fab fa-github" href="https://github.com/peter-evans" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span>GitHub</span></a></li>
             <li><a class="fab fa-linkedin" href="https://www.linkedin.com/in/peter-evans" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span>LinkedIn</span></a></li>
             <li><a class="far fa-envelope" href="mailto:mail@peterevans.dev" aria-label="Email"><span>Email</span></a></li>
-            {{ with .OutputFormats.Get "RSS" }}<li><a href="{{ .RelPermalink }}" class="fas fa-rss" aria-label="RSS Feed"><span>RSS</span></a></li>{{ end }}
+            {{ with site.Home.OutputFormats.Get "RSS" }}<li><a href="{{ .RelPermalink }}" class="fas fa-rss" aria-label="RSS Feed"><span>RSS</span></a></li>{{ end }}
         </ul>
     </nav>
 </header>
