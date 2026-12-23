@@ -1,0 +1,12 @@
+{{- /*
+  Hugo 0.134 changed automatic summaries to whole paragraphs of HTML, which made
+  some summaries several times longer and pulled in headings, images and code
+  blocks. Keep the earlier behaviour: show the summary as plain text, cut at the
+  first sentence end after the 70th word.
+*/ -}}
+{{- $plain := .Summary | plainify }}
+{{- $summary := $plain }}
+{{- with findRE `^(?:\S*\s){69}\S*(?:\n|[^\S\n][^.?!"\n]*[.?!"\n])` $plain 1 }}
+  {{- $summary = index . 0 }}
+{{- end }}
+{{- $summary | strings.TrimSpace | safeHTML -}}
